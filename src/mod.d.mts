@@ -21,10 +21,10 @@ export declare class Semver {
   get patch(): number;
   
   /** Pre-release identifiers */
-  get prerelease(): string[] | null;
+  get prerelease(): string[];
   
   /** Build identifiers */
-  get build(): string[] | null;
+  get build(): string[];
 
   equals(other: unknown): boolean;
   toString(): string;

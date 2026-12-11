@@ -15,8 +15,7 @@
     },
 
     "publish": {
-      "command"     : "cd ./src; deno publish",
-      "dependencies": ["build"]
+      "command"     : "cd ./dist; deno publish --allow-dirty"
     }
   }
 }
