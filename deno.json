@@ -1,0 +1,22 @@
+{
+  "tasks": {
+    "_init_dist_folder"         : "mkdir -p ./dist; rm -df ./dist/*",
+    "_bundle_js"                : "deno bundle ./src/mod.mjs --minify --output ./dist/mod.min.mjs",
+    "_copy_static_files"        : "cp ./README.md ./dist; cp ./src/jsr.json ./dist; cp ./src/mod.d.mts ./dist",
+    "_annotate_js_with_ts_types": "mv ./dist/mod.min.mjs ./dist/mod.min.mjs.tmp; echo '/* @ts-self-types=\"./mod.d.mts\" */' > ./dist/mod.min.mjs; cat ./dist/mod.min.mjs.tmp >> ./dist/mod.min.mjs; rm ./dist/mod.min.mjs.tmp",
+    "build"                     : {
+      "command"     : "echo finished bundling",
+      "dependencies": [
+        "_init_dist_folder",
+        "_bundle_js",
+        "_copy_static_files",
+        "_annotate_js_with_ts_types"
+      ]
+    },
+
+    "publish": {
+      "command"     : "cd ./src; deno publish",
+      "dependencies": ["build"]
+    }
+  }
+}
