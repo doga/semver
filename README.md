@@ -25,8 +25,8 @@ version  : Semver | null      = semver`3.7.9-pre.1+revision.15723`,
 major    : number | undefined = version?.major,               // 3
 minor    : number | undefined = version?.minor,               // 7
 patch    : number | undefined = version?.patch,               // 9
-prelease : string | undefined = version?.prerelease?.join('.'), // "pre.1"
-build    : string | undefined = version?.build?.join('.');    // "revision.15723"
+prelease : string | undefined = version?.prerelease.join('.'), // "pre.1"
+build    : string | undefined = version?.build.join('.');    // "revision.15723"
 ```
 
 ∎
